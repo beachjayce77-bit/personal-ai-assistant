@@ -3,8 +3,42 @@
   "version": "1.0.0",
   "private": true,
   "description": "A private, local-first personal AI assistant powered by Ollama.",
+  "main": "main.js",
   "scripts": {
     "start": "node server.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis",
     "test": "node --test"
+  },
+  "build": {
+    "appId": "com.personalassistant.desktop",
+    "productName": "My Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "26.18.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.31",
+    "semver": "7.8.6",
+    "tar": "8.2.3"
   }
 }

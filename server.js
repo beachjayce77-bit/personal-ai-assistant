@@ -173,7 +173,7 @@ const server = http.createServer((request, response) => {
   });
 });
 
-server.listen(port, () => {
+server.listen(port, "127.0.0.1", () => {
   console.log(`Personal AI Assistant is running at http://localhost:${port}`);
   console.log(`Ollama model: ${model} (${ollamaBaseUrl})`);
 });
