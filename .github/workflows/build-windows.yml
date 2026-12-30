@@ -4,9 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  release:
+    types: [published]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -24,3 +26,9 @@ jobs:
           name: my-assistant-windows
           path: release/*.exe
           if-no-files-found: error
+      - name: Attach installer to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "${{ github.event.release.tag_name }}" release/*.exe
