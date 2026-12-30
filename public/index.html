@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>My Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="My Assistant home">
+          <span class="brand-mark">✦</span>
+          <span>my assistant</span>
+        </a>
+        <button id="new-chat" class="new-chat" type="button"><span>＋</span> New conversation</button>
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-note">
+          <span class="privacy-icon">◈</span>
+          <div><strong>Private by design</strong><small>Chats stay in this browser. AI runs on your Ollama server.</small></div>
+        </div>
+        <div class="sidebar-footer">PERSONAL WORKSPACE</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">✦</span> my assistant</div>
+          <div id="connection-status" class="connection-status" aria-live="polite">
+            <span class="status-dot"></span><span id="status-label">Checking Ollama…</span>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="greeting">
+            <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL SPACE</div>
+            <h1>What’s on your mind<span class="accent">?</span></h1>
+            <p>Think something through, make a plan, or get a reminder set.</p>
+          </div>
+
+          <div class="quick-actions" aria-label="Conversation starters">
+            <button type="button" class="prompt-card" data-prompt="Help me plan my day. Ask what I need to get done, then help me prioritize.">
+              <span class="card-icon lavender">◷</span><strong>Plan my day</strong><small>Sort out what matters</small>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Help me research this topic. Be clear about what you know versus what needs checking against current sources.">
+              <span class="card-icon peach">⌕</span><strong>Explore a topic</strong><small>Think through a question</small>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Help me break a goal into small, practical next steps.">
+              <span class="card-icon mint">↗</span><strong>Make progress</strong><small>Turn a goal into steps</small>
+            </button>
+          </div>
+
+          <section class="chat-panel" aria-label="Chat with your assistant">
+            <div id="messages" class="messages" aria-live="polite">
+              <div class="welcome-message">
+                <span class="assistant-avatar">✦</span>
+                <div><strong>Hi, I’m here to help.</strong><p>Ask me anything, or try one of the ideas above. For current facts, I’ll tell you when you should verify with a live source.</p></div>
+              </div>
+            </div>
+            <form id="chat-form" class="composer">
+              <label class="sr-only" for="chat-input">Message your assistant</label>
+              <textarea id="chat-input" rows="1" placeholder="Message your assistant…" maxlength="20000" required></textarea>
+              <div class="composer-bottom">
+                <span class="composer-hint">Ollama · private local model</span>
+                <button id="send-button" class="send-button" type="submit" aria-label="Send message"><span>↑</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="reminders">
+            <div class="section-heading">
+              <div><span class="section-kicker">STAY ON TRACK</span><h2>Your reminders</h2></div>
+              <button id="add-reminder" class="add-reminder" type="button"><span>＋</span> Add reminder</button>
+            </div>
+            <div id="reminder-list" class="reminder-list"></div>
+          </section>
+
+          <p class="research-note"><span>ⓘ</span> This assistant uses your local Ollama model and doesn’t browse the web. Check current information against trusted sources.</p>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="reminder-dialog" class="reminder-dialog">
+      <form id="reminder-form">
+        <div class="dialog-heading"><div><span class="section-kicker">A LITTLE NUDGE</span><h2>New reminder</h2></div><button id="close-dialog" class="close-dialog" type="button" aria-label="Close">×</button></div>
+        <label for="reminder-title">What should I remind you about?</label>
+        <input id="reminder-title" name="title" maxlength="160" placeholder="e.g. Call the dentist" required>
+        <label for="reminder-due">When?</label>
+        <input id="reminder-due" name="due" type="datetime-local" required>
+        <div class="dialog-actions"><button id="cancel-reminder" type="button" class="cancel-button">Cancel</button><button type="submit" class="save-button">Save reminder</button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

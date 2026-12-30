@@ -1,0 +1,10 @@
+{
+  "name": "personal-ai-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, local-first personal AI assistant powered by Ollama.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
